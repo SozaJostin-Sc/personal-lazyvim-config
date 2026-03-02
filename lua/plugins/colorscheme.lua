@@ -1,5 +1,5 @@
-return {
-  "AlexvZyl/nordic.nvim",
+--[[ return {
+  "AlexvZyl/nordinordic",
   lazy = false,
   priority = 1000,
   config = function()
@@ -15,5 +15,22 @@ return {
       },
     })
     require("nordic").load()
+  end,
+} 
+]]
+
+return {
+  "olimorris/onedarkpro.nvim",
+  priority = 1000,
+  lazy = false,
+  config = function()
+    require("onedarkpro").setup({
+      options = {
+        transparency = true,
+      }
+    })
+
+    -- Cargar el esquema de colores
+    vim.cmd("colorscheme onedark")
   end,
 }
