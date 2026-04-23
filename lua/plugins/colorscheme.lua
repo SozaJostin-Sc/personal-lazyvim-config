@@ -19,18 +19,26 @@
 } 
 ]]
 
-return {
+--[[ return {
   "olimorris/onedarkpro.nvim",
   priority = 1000,
   lazy = false,
   config = function()
     require("onedarkpro").setup({
-      options = {
-        transparency = true,
-      }
     })
 
     -- Cargar el esquema de colores
     vim.cmd("colorscheme onedark")
+  end,
+} 
+  ]]
+
+return {
+  "loctvl842/monokai-pro.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("monokai-pro").setup()
+    vim.cmd.colorscheme("monokai-pro")
   end,
 }

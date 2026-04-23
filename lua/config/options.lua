@@ -4,3 +4,5 @@
 --
 vim.opt.clipboard = "unnamedplus"
 vim.g.autoformat = false
+vim.g.neotree_show_hidden = true
+
