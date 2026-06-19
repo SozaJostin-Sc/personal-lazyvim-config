@@ -18,18 +18,14 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
-    -- import/override with your plugins
     { import = "lazyvim.plugins.extras.lang.dart" },
     { import = "plugins" },
+    { import = "plugins.colorschema" },
+    { import = "plugins.lsp" },
   },
   defaults = {
-    -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
-    -- If you know what you're doing, you can set this to `true` to have all your custom plugins lazy-loaded by default.
     lazy = false,
-    -- It's recommended to leave version=false for now, since a lot the plugin that support versioning,
-    -- have outdated releases, which may break your Neovim install.
-    version = false, -- always use the latest git commit
-    -- version = "*", -- try installing the latest stable version for plugins that support semver
+    version = false,
   },
   install = { colorscheme = { "ayu-dark" } },
   checker = {
@@ -51,28 +47,4 @@ require("lazy").setup({
       },
     },
   },
-})
-
--- Archivo de configuración de usuario de LazyVim (ejemplo: ~/.config/nvim/lua/plugins/config/init.lua)
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "java",
-  callback = function()
-    vim.opt.makeprg = "javac %"
-
-    -- Mapeo de teclas para compilar y ejecutar el archivo Java actual
-    vim.keymap.set("n", "<leader>r", function()
-      -- Obtiene el nombre del archivo actual sin extensión (para el nombre de la clase)
-      local filename = vim.fn.expand("%:t:r")
-
-      vim.cmd("make")
-
-      if vim.fn.getqflist({ title = 1 }).title == "" then
-        vim.cmd("vsplit term java " .. filename)
-      else
-        vim.cmd("copen")
-        print("Compilation failed. Check Quickfix list.")
-      end
-    end, { desc = "Run Java File in Terminal" })
-  end,
 })
